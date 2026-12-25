@@ -23,7 +23,7 @@ app = FastAPI(title="PulseGuard — API Uptime & Latency Monitor")
 
 TARGETS = [
 
-    {"name": "GitHub API", "url": "https://api.github.com", "history": []},
+    {"name": "GitHub API", "url": "https://www.githubstatus.com/api/v2/status.json", "history": []},
 
     {"name": "Google Search", "url": "https://www.google.com", "history": []},
 
@@ -187,9 +187,9 @@ async def dashboard():
 
         <form action="/add" method="post" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900 p-4 rounded-xl border border-slate-800 mb-6">
 
-          <input name="name" required placeholder="Service Name (e.g. Stripe API)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <input name="name" required placeholder="Service Name (e.g. GitHub Status)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
 
-          <input name="url" required placeholder="https://status.stripe.com" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <input name="url" required placeholder="https://www.githubstatus.com" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
 
           <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 font-medium rounded-lg px-4 py-2 text-sm transition">+ Add Endpoint</button>
 
