@@ -39,3 +39,26 @@ Real-time API uptime, latency, and anomaly monitor built with **FastAPI**.
 
 All monitored endpoints and metrics in this project use public services for demonstration and personal learning purposes. No proprietary or employer-related data is used.
 
+
+
+
+## Architecture & Flow
+
+
+
+```mermaid
+
+flowchart LR
+
+    CS["Google Cloud Shell"] -->|git push| GH["GitHub"]
+
+    GH -->|Auto-Deploy| RN["Render (FastAPI)"]
+
+    User["Browser"] <-->|HTTPS| RN
+
+    RN -->|HTTP GET| T1["GitHub Status"]
+
+    RN -->|HTTP GET| T2["Google Search"]
+
+    RN -->|HTTP GET| T3["HTTPBin"]
+eof
